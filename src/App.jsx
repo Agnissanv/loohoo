@@ -10,6 +10,7 @@ import Confidentialite from './pages/Confidentialite.jsx';
 import Conditions from './pages/Conditions.jsx';
 import APropos from './pages/APropos.jsx';
 import { useApparitionAuDefilement } from './utils/useApparitionAuDefilement.js';
+import { useLangue } from './i18n/Langue.jsx';
 
 // Remonte en haut à chaque changement de page, ou va à l'ancre (#boutiques...) si l'adresse en contient une
 function GestionDuScroll() {
@@ -30,14 +31,15 @@ function GestionDuScroll() {
 }
 
 function Introuvable() {
+  const { t } = useLangue();
   return (
     <section className="section">
       <div className="container">
-        <span className="etiquette">Erreur 404</span>
-        <h1 className="section-titre">Cette page n'existe pas.</h1>
-        <p className="section-intro">Le lien est peut-être erroné, ou la page a été déplacée.</p>
+        <span className="etiquette">{t('Erreur 404')}</span>
+        <h1 className="section-titre">{t("Cette page n'existe pas.")}</h1>
+        <p className="section-intro">{t('Le lien est peut-être erroné, ou la page a été déplacée.')}</p>
         <Link to="/" className="btn btn-primary" style={{ marginTop: '1.5rem' }}>
-          Retour à l'accueil
+          {t("Retour à l'accueil")}
         </Link>
       </div>
     </section>
@@ -45,6 +47,7 @@ function Introuvable() {
 }
 
 export default function App() {
+  const { t } = useLangue();
   const [modaleOuverte, setModaleOuverte] = useState(false);
   const { pathname } = useLocation();
   useApparitionAuDefilement(pathname);
@@ -71,8 +74,8 @@ export default function App() {
       {/* La fenêtre est à la racine, jamais dans le header (sinon elle reste coincée dans son empilement CSS) */}
       {modaleOuverte && (
         <ModaleBientotDisponible
-          titre="Créez votre boutique en ligne"
-          description="La création de boutique en libre-service arrive bientôt sur LOOHOO. Laissez votre e-mail pour être averti dès l'ouverture."
+          titre={t('Créez votre boutique en ligne')}
+          description={t("La création de boutique en libre-service arrive bientôt sur LOOHOO. Laissez votre e-mail pour être averti dès l'ouverture.")}
           source="landing-vendeurs"
           onClose={() => setModaleOuverte(false)}
         />

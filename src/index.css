@@ -73,7 +73,7 @@ img { max-width: 100%; display: block; }
 .entete-nav a { font-weight: 600; font-size: 0.95rem; }
 .entete-nav a:hover { color: var(--loo-rouge); }
 .entete-actions { display: flex; align-items: center; gap: 0.5rem; }
-.entete-compte { padding: 0.65em 1.2em; font-size: 0.92rem; }
+.entete-compte { padding: 0.65em 1.2em; font-size: 0.92rem; white-space: nowrap; }
 .entete-menu { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--loo-trait); background: var(--loo-blanc); color: var(--loo-encre); cursor: pointer; align-items: center; justify-content: center; }
 @media (max-width: 960px) {
   .entete-actions { margin-left: auto; }
@@ -83,7 +83,17 @@ img { max-width: 100%; display: block; }
   .entete-nav a { padding: 0.85rem 0; border-bottom: 1px solid var(--loo-trait); }
   .entete-nav a:last-child { border-bottom: 0; }
 }
-@media (max-width: 380px) { .entete-logo span { font-size: 1.15rem; } .entete-compte { padding: 0.6em 0.9em; font-size: 0.85rem; } }
+@media (max-width: 440px) {
+  .entete-barre { gap: 0.5rem; }
+  .entete-logo { gap: 0.45rem; }
+  .entete-logo img { width: 34px; height: 34px; }
+  .entete-logo span { font-size: 1.12rem; }
+  .entete-actions { gap: 0.4rem; }
+  .entete-compte { padding: 0.6em 0.85em; font-size: 0.82rem; }
+  .entete-menu { width: 40px; height: 40px; }
+}
+@media (max-width: 400px) { .entete-logo span { display: none; } }
+.entete-logo { flex-shrink: 0; }
 
 /* ---- haut de page : texte sur orange très clair, carrousel de photos à côté ---- */
 .haut { background-color: var(--loo-fond-orange); background-image: repeating-linear-gradient(-55deg, rgba(255, 102, 0, 0.045) 0 46px, transparent 46px 92px); padding: 4rem 0 4.5rem; overflow: hidden; }
@@ -311,3 +321,9 @@ details[open] > summary::after { content: '–'; }
   .haut-photo { transform: none; }
   .direct-point { animation: none; }
 }
+
+/* Choix de la langue (FR / EN), dans l'en-tête */
+.choix-langue { border: 1.5px solid var(--loo-trait); background: #fff; color: var(--loo-encre); border-radius: 999px; padding: 0.3em 0.75em; font: inherit; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; }
+.choix-langue:hover { border-color: var(--loo-orange); color: var(--loo-rouge); }
+.choix-langue:focus-visible { outline: 2px solid var(--loo-orange); outline-offset: 2px; }
+@media (max-width: 400px) { .choix-langue { padding: 0.25em 0.55em; } }

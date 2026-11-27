@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLangue } from '../i18n/Langue.jsx';
 
 // Trois parcours, un par acteur. Une étape ou un parcours « bientôt » perd sa mention quand la brique est prête.
 const PARCOURS = [
@@ -34,21 +35,22 @@ const PARCOURS = [
 ];
 
 export default function CommentCaMarche() {
+  const { t } = useLangue();
   return (
     <section id="comment" className="section section-grise" aria-labelledby="titre-comment">
       <div className="container">
-        <h2 id="titre-comment" className="section-titre">Comment ça marche</h2>
+        <h2 id="titre-comment" className="section-titre">{t('Comment ça marche')}</h2>
         <div className="parcours-grille">
           {PARCOURS.map((p) => (
             <article key={p.titre} className="parcours">
               <div className="parcours-tete">
-                <span className="etiquette">{p.pour}</span>
-                {p.bientot && <span className="pastille pastille-bientot">Bientôt</span>}
+                <span className="etiquette">{t(p.pour)}</span>
+                {p.bientot && <span className="pastille pastille-bientot">{t('Bientôt')}</span>}
               </div>
-              <h3>{p.titre}</h3>
+              <h3>{t(p.titre)}</h3>
               <ol>
                 {p.etapes.map((e) => (
-                  <li key={e.texte}>{e.texte}{e.bientot && <> <span className="pastille pastille-bientot">Bientôt</span></>}</li>
+                  <li key={e.texte}>{t(e.texte)}{e.bientot && <> <span className="pastille pastille-bientot">{t('Bientôt')}</span></>}</li>
                 ))}
               </ol>
             </article>

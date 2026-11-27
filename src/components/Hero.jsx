@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { recupererPays } from '../api/fournisseurs.js';
 import { lignePays } from '../utils/affichage.js';
+import { useLangue } from '../i18n/Langue.jsx';
 
 // Les photos défilent en fondu. Pour changer une image : remplacer le fichier dans public/images/ (ou modifier cette liste).
 // La photo de pagnes ouvre le carrousel (demande du client).
@@ -15,6 +16,7 @@ const DUREE_MS = 4500;
 
 // Haut de page : le texte sur fond orange très clair, et le carrousel de photos du marché à côté (dessous sur téléphone).
 export default function Hero() {
+  const { t } = useLangue();
   const [actif, setActif] = useState(0);
   const [pause, setPause] = useState(false);
   const [reduit, setReduit] = useState(false);
@@ -33,32 +35,32 @@ export default function Hero() {
   // Défilement automatique, arrêté au survol, si la personne préfère moins d'animation ou si l'onglet est caché
   useEffect(() => {
     if (pause || reduit) return undefined;
-    const t = setInterval(() => { if (document.visibilityState === 'visible') setActif((i) => (i + 1) % IMAGES.length); }, DUREE_MS);
-    return () => clearInterval(t);
+    const minuterie = setInterval(() => { if (document.visibilityState === 'visible') setActif((i) => (i + 1) % IMAGES.length); }, DUREE_MS);
+    return () => clearInterval(minuterie);
   }, [pause, reduit]);
 
   return (
     <section id="accueil" className="haut">
       <div className="container haut-grille">
         <div className="haut-texte">
-          <p className="haut-surtitre">Le marché qui connecte fournisseurs, vendeurs et clients.</p>
-          <h1 className="haut-titre">LOOHOO, le grand marché digital d'Afrique.</h1>
+          <p className="haut-surtitre">{t('Le marché qui connecte fournisseurs, vendeurs et clients.')}</p>
+          <h1 className="haut-titre">{t("LOOHOO, le grand marché digital d'Afrique.")}</h1>
           <p className="haut-sens">
-            LOOHOO signifie « marché » en dan (yacouba).<br />
+            {t('LOOHOO signifie « marché » en dan (yacouba).')}<br />
             <span className="haut-pays">{lignePays(pays)}</span>
           </p>
-          <a href="#portes" className="btn btn-primary haut-bouton">Entrer dans le marché</a>
-          <p className="haut-signature">Votre marché connecté au monde.</p>
+          <a href="#portes" className="btn btn-primary haut-bouton">{t('Entrer dans le marché')}</a>
+          <p className="haut-signature">{t('Votre marché connecté au monde.')}</p>
         </div>
 
         <div className="haut-carrousel" onMouseEnter={() => setPause(true)} onMouseLeave={() => setPause(false)}
-          aria-roledescription="carrousel" aria-label="Photos de marchés et de commerçants">
+          aria-roledescription={t('carrousel')} aria-label={t('Photos de marchés et de commerçants')}>
           {IMAGES.map((img, i) => (
             <img
               key={img.src}
               className={`haut-photo${i === actif ? ' haut-photo-active' : ''}`}
               src={img.src}
-              alt={i === actif ? img.alt : ''}
+              alt={i === actif ? t(img.alt) : ''}
               aria-hidden={i === actif ? undefined : 'true'}
               style={{ objectPosition: img.position }}
               loading={i === 0 ? 'eager' : 'lazy'}
@@ -66,15 +68,15 @@ export default function Hero() {
             />
           ))}
           <div className="haut-carrousel-pied">
-            <span className="haut-legende">{IMAGES[actif].legende}</span>
-            <div className="haut-points" role="tablist" aria-label="Choisir la photo">
+            <span className="haut-legende">{t(IMAGES[actif].legende)}</span>
+            <div className="haut-points" role="tablist" aria-label={t('Choisir la photo')}>
               {IMAGES.map((img, i) => (
-                <button key={img.src} type="button" role="tab" aria-selected={i === actif} aria-label={`Photo ${i + 1} sur ${IMAGES.length}`}
+                <button key={img.src} type="button" role="tab" aria-selected={i === actif} aria-label={t('Photo {n} sur {total}', { n: i + 1, total: IMAGES.length })}
                   className={`haut-point${i === actif ? ' haut-point-actif' : ''}`} onClick={() => setActif(i)} />
               ))}
             </div>
           </div>
-          <span className="haut-credit">Photo : {IMAGES[actif].credit}</span>
+          <span className="haut-credit">{t('Photo : {credit}', { credit: IMAGES[actif].credit })}</span>
         </div>
       </div>
     </section>

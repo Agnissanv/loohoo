@@ -1,5 +1,6 @@
 import React from 'react';
 import { Infinity as IconInfini, Smile, Sparkles } from 'lucide-react';
+import { useLangue } from '../i18n/Langue.jsx';
 
 const PILIERS = [
   {
@@ -20,14 +21,14 @@ const PILIERS = [
 ];
 
 export default function Mission() {
+  const { t } = useLangue();
   return (
     <section className="section">
       <div className="container">
-        <span className="etiquette">Qui est LOOHOO</span>
-        <h2 className="section-titre">Une marque, un écosystème.</h2>
+        <span className="etiquette">{t('Qui est LOOHOO')}</span>
+        <h2 className="section-titre">{t('Une marque, un écosystème.')}</h2>
         <p className="section-intro">
-          Notre mission : aider les vendeurs à créer, gérer et faire grandir leur commerce dans un écosystème simple et connecté.
-          LOOHOO réunit fournisseurs, vendeurs et clients ; chacun garde son indépendance et son savoir-faire.
+          {t('Notre mission : aider les vendeurs à créer, gérer et faire grandir leur commerce dans un écosystème simple et connecté. LOOHOO réunit fournisseurs, vendeurs et clients ; chacun garde son indépendance et son savoir-faire.')}
         </p>
 
         <div className="loo-mission-grille" style={styles.grille}>
@@ -36,8 +37,8 @@ export default function Mission() {
               <div style={styles.icone}>
                 <p.icon size={20} color="var(--loo-encre)" />
               </div>
-              <h3 style={{ fontSize: '1.08rem', margin: '1rem 0 0.5rem' }}>{p.titre}</h3>
-              <p style={{ fontSize: '0.92rem', opacity: 0.72, margin: 0 }}>{p.texte}</p>
+              <h3 style={{ fontSize: '1.08rem', margin: '1rem 0 0.5rem' }}>{t(p.titre)}</h3>
+              <p style={{ fontSize: '0.92rem', opacity: 0.72, margin: 0 }}>{t(p.texte)}</p>
             </div>
           ))}
         </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Palette, Search, Store, Truck } from 'lucide-react';
 import { URL_ACHETER } from '../config.js';
+import { useLangue } from '../i18n/Langue.jsx';
 
 const SERVICES = [
   {
@@ -26,14 +27,14 @@ const SERVICES = [
 ];
 
 export default function Services({ onOuvrirBientotDisponible }) {
+  const { t } = useLangue();
   return (
     <section id="services" className="section" style={{ background: 'var(--loo-blanc)' }}>
       <div className="container">
-        <span className="etiquette">Ce que fait LOOHOO</span>
-        <h2 className="section-titre">Nos services</h2>
+        <span className="etiquette">{t('Ce que fait LOOHOO')}</span>
+        <h2 className="section-titre">{t('Nos services')}</h2>
         <p className="section-intro">
-          LOOHOO connecte les fournisseurs, les vendeurs et les clients, et aide les vendeurs à créer,
-          gérer et faire grandir leur commerce.
+          {t('LOOHOO connecte les fournisseurs, les vendeurs et les clients, et aide les vendeurs à créer, gérer et faire grandir leur commerce.')}
         </p>
 
         <div className="loo-services-grille">
@@ -42,18 +43,18 @@ export default function Services({ onOuvrirBientotDisponible }) {
               <div style={styles.icone}>
                 <s.icon size={20} color="var(--loo-encre)" />
               </div>
-              <h3 style={{ fontSize: '1.05rem', margin: '1rem 0 0.5rem' }}>{s.titre}</h3>
-              <p style={{ fontSize: '0.92rem', opacity: 0.72, margin: 0 }}>{s.texte}</p>
+              <h3 style={{ fontSize: '1.05rem', margin: '1rem 0 0.5rem' }}>{t(s.titre)}</h3>
+              <p style={{ fontSize: '0.92rem', opacity: 0.72, margin: 0 }}>{t(s.texte)}</p>
             </div>
           ))}
         </div>
 
         <div style={styles.boutons}>
           <a href={URL_ACHETER} className="btn btn-primary">
-            Trouver un fournisseur <ArrowUpRight size={16} />
+            {t('Trouver un fournisseur')} <ArrowUpRight size={16} />
           </a>
           <button type="button" className="btn btn-outline" onClick={onOuvrirBientotDisponible}>
-            Créer ma boutique
+            {t('Créer ma boutique')}
           </button>
         </div>
       </div>
