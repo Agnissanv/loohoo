@@ -21,7 +21,7 @@ export const SOCIETE = {
   nomLegal: 'LOOHOO SARLU',
   raisonSociale: 'LOOHOO',
   formeJuridique: 'société à responsabilité limitée unipersonnelle (SARLU)',
-  capital: '10 000 001', // en F CFA : à faire confirmer par le client (10 000 000 ?)
+  capital: '10 000 000', // en F CFA, confirmé par le client le 9 déc 2026
   adresse: 'Bingerville, Nouvelle Gare Bon Prix', // la ville Abidjan est ajoutée à l'affichage
   rccm: 'CI-ABJ-03-2026-B13-10781',
   ncc: '2605554 Y',
