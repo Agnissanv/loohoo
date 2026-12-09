@@ -1,21 +1,24 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import PageLegale, { AC } from './PageLegale.jsx';
+import { EMAIL_CONTACT, SOCIETE } from '../config.js';
 
 export default function MentionsLegales() {
   return (
-    <PageLegale titre="Mentions légales" dateMaj="24 septembre 2026">
+    <PageLegale titre="Mentions légales" dateMaj="9 décembre 2026">
       <h2>Éditeur du site</h2>
-      <p>Le site looh-oo.com est édité par LOOHOO.</p>
+      <p>
+        Le site looh-oo.com est édité par {SOCIETE.raisonSociale}, {SOCIETE.formeJuridique} au capital de {SOCIETE.capital} F CFA.
+      </p>
       <ul>
-        <li>Raison sociale : <AC>raison sociale exacte</AC></li>
-        <li>Forme juridique et capital : <AC>forme juridique et capital</AC></li>
-        <li>Siège social : <AC>adresse complète</AC></li>
-        <li>Numéro RCCM : <AC>numéro RCCM</AC></li>
-        <li>Numéro de compte contribuable : <AC>numéro de compte contribuable</AC></li>
-        <li>Téléphone : <AC>numéro de téléphone</AC></li>
-        <li>E-mail : <a href="mailto:contact@looh-oo.com">contact@looh-oo.com</a></li>
-        <li>Directeur de la publication : <AC>nom du directeur de la publication</AC></li>
+        <li>Raison sociale : {SOCIETE.raisonSociale}</li>
+        <li>Forme juridique et capital : {SOCIETE.formeJuridique}, au capital de {SOCIETE.capital} F CFA</li>
+        <li>Siège social : {SOCIETE.adresse}, Abidjan – Côte d'Ivoire</li>
+        <li>Numéro RCCM : {SOCIETE.rccm}</li>
+        <li>Numéro de compte contribuable (NCC) : {SOCIETE.ncc}</li>
+        <li>Téléphone : <a href={`tel:${SOCIETE.telephone.replace(/\s/g, '')}`}>{SOCIETE.telephone}</a></li>
+        <li>E-mail : <a href={`mailto:${EMAIL_CONTACT}`}>{EMAIL_CONTACT}</a></li>
+        <li>Directeur de la publication : {SOCIETE.directeur}</li>
       </ul>
 
       <h2>Activité</h2>

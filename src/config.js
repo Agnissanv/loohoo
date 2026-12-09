@@ -16,8 +16,20 @@ export const EMAIL_CONTACT = 'contact@looh-oo.com';
 
 // « Qui est derrière LOOHOO » (pied de page et page À propos). Le client doit transmettre ces informations :
 // chaque ligne ne s'affiche que lorsqu'elle est remplie. WhatsApp au format international, sans espaces (ex. 2250700000000).
+// Informations légales reçues du client le 8 déc 2026 (mentions légales, pied de page, page À propos).
 export const SOCIETE = {
-  nomLegal: '',
-  adresse: '', // ex. « Cocody, Riviera 3 » (la ville Abidjan est ajoutée à l'affichage)
-  whatsappAide: '',
+  nomLegal: 'LOOHOO SARLU',
+  raisonSociale: 'LOOHOO',
+  formeJuridique: 'société à responsabilité limitée unipersonnelle (SARLU)',
+  capital: '10 000 001', // en F CFA : à faire confirmer par le client (10 000 000 ?)
+  adresse: 'Bingerville, Nouvelle Gare Bon Prix', // la ville Abidjan est ajoutée à l'affichage
+  rccm: 'CI-ABJ-03-2026-B13-10781',
+  ncc: '2605554 Y',
+  telephone: '+225 07 18 13 63 71',
+  directeur: 'le Gérant de LOOHOO SARLU',
+  whatsappAide: '', // le numéro ci-dessus est-il aussi un WhatsApp ? à demander au client
 };
+
+// Photos de la page À propos : le client doit les fournir (atelier, entrepôt, e-commerçante, client, fondateur, marché).
+// Mettre le chemin de l'image (ex. '/images/fondateur.jpg') : la photo s'affiche, sinon la zone reste sans photo.
+export const PHOTOS_A_PROPOS = { marche: '', atelier: '', entrepot: '', ecommercante: '', client: '', fondateur: '' };
