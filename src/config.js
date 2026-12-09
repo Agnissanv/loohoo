@@ -27,9 +27,9 @@ export const SOCIETE = {
   ncc: '2605554 Y',
   telephone: '+225 07 18 13 63 71',
   directeur: 'le Gérant de LOOHOO SARLU',
-  whatsappAide: '', // le numéro ci-dessus est-il aussi un WhatsApp ? à demander au client
+  whatsappAide: '2250718136371', // même numéro que le téléphone : confirmé WhatsApp par le client le 9 déc 2026
 };
 
 // Photos de la page À propos : le client doit les fournir (atelier, entrepôt, e-commerçante, client, fondateur, marché).
 // Mettre le chemin de l'image (ex. '/images/fondateur.jpg') : la photo s'affiche, sinon la zone reste sans photo.
-export const PHOTOS_A_PROPOS = { marche: '', atelier: '', entrepot: '', ecommercante: '', client: '', fondateur: '' };
+export const PHOTOS_A_PROPOS = { marche: '', atelier: '', entrepot: '', ecommercante: '', client: '', fondateur: '/images/fondateur.jpg' };

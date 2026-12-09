@@ -203,7 +203,7 @@ export default function APropos({ onOuvrirBientotDisponible }) {
 
       <section className="section" aria-labelledby="ap-fondateur">
         <div className="container ap-fondateur">
-          <Photo src={PHOTOS_A_PROPOS.fondateur} alt={t('Le fondateur de LOOHOO')} />
+          <Photo src={PHOTOS_A_PROPOS.fondateur} alt={`Rodrigue Guedeu, ${t('fondateur de LOOHOO')}`} />
           <div>
             <span className="etiquette">{t('Le mot du fondateur')}</span>
             <blockquote id="ap-fondateur">

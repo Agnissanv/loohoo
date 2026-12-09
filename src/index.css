@@ -377,3 +377,6 @@ details[open] > summary::after { content: '–'; }
   .ap-grille-3, .ap-grille-4 { grid-template-columns: 1fr; }
   .ap-nom { grid-template-columns: 1fr; }
 }
+
+/* Portrait du fondateur : carré, cadré sur le visage */
+.ap-fondateur .ap-photo { aspect-ratio: 1 / 1; max-height: 420px; object-position: center 18%; }
